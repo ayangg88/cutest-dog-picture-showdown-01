@@ -27,3 +27,24 @@ two runs produce byte-identical output.
 filled circles, ellipses and polygons with alpha blending, a radial-gradient
 background with a soft vignette, deterministic fixed-seed stipple for fur
 texture, and a hand-rolled PNG encoder (`zlib` + `struct`, RGB, no alpha).
+
+The portrait is painted back-to-front in layers: a warm cream radial
+background with a soft halo glow behind the subject, a ground shadow, the
+chest, then the red bandana — its triangle shaded with a dark fold crease on
+one side and a bright highlight ridge on the other, plus a knot with its own
+highlight — then the floppy ears (each finished with little fur tufts at the
+tips), the head with a scalloped fur fringe, the cream muzzle, nose, mouth
+and tongue, and finally the huge glossy eyes: a warm amber iris ring, a big
+upper-left highlight, a small lower-right sparkle and a soft upper-lid
+shadow, with happy brow arcs and blush cheeks on top. A forehead cowlick and
+tiny paws finish the picture.
+
+## Determinism guarantee
+
+Nothing in the render depends on time, the network, or unseeded randomness:
+every stipple and fur tuft uses a `random.Random` with a fixed seed, the
+background gradient and all shapes are pure functions of fixed constants,
+and the PNG encoder writes a fixed header with `zlib` level 9. Two runs of
+`python3 main.py` produce byte-identical `entry.png` files — verified by
+comparing SHA-256 hashes (see the run log below). The only input is
+`$MAKEFUN_OUTPUT_DIR`, which only chooses where the file is written.

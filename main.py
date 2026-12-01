@@ -148,8 +148,15 @@ class Canvas:
 
 def eye(cv, cx, cy, r, dark=(38, 24, 18)):
     cv.circle(cx, cy, r, dark)
+    # warm amber iris ring so the eye reads as a real puppy eye, not a bead
+    cv.circle(cx, cy, int(r * 0.82), (120, 78, 40), 0.55)
+    cv.circle(cx, cy, int(r * 0.62), dark)
+    # big glossy highlight (upper-left) + small pinpoint sparkle (lower-right)
     cv.circle(cx - int(r * 0.32), cy - int(r * 0.36), int(r * 0.42), (255, 255, 255))
     cv.circle(cx + int(r * 0.30), cy + int(r * 0.34), int(r * 0.16), (255, 255, 255), 0.9)
+    cv.circle(cx - int(r * 0.10), cy - int(r * 0.52), int(r * 0.12), (255, 255, 255), 0.75)
+    # soft upper-lid shadow: a dark crescent hugging the top of the eye
+    cv.arc_line(cx, cy, int(r * 0.92), math.pi * 1.08, math.pi * 1.92, (20, 12, 8), thick=10, alpha=0.35)
     cv.circle(cx, cy, int(r * 0.55), (90, 60, 40), 0.25)
 
 
@@ -176,6 +183,9 @@ def fur_edge(cv, cx, cy, rx, ry, color, seed, n=26, tuft=16):
 def main():
     cv = Canvas()
     cv.radial_bg(512, 470, (255, 244, 214), (244, 205, 150))
+    # soft warm halo behind the head so the puppy pops off the background
+    cv.circle(512, 520, 330, (255, 250, 228), 0.45)
+    cv.circle(512, 520, 300, (255, 246, 220), 0.35)
 
     # ground shadow
     cv.soft_shadow(512, 905, 300, 42)
@@ -188,7 +198,12 @@ def main():
     # red bandana (triangle + knot) around the neck
     cv.poly([(330, 800), (694, 800), (512, 940)], (214, 48, 48))
     cv.poly([(330, 800), (694, 800), (512, 868)], (190, 38, 38))
+    # fabric fold: a soft shadow crease down the left half and a bright
+    # highlight ridge down the right half, so the cloth reads as folded
+    cv.poly([(380, 806), (500, 806), (512, 928), (470, 928)], (168, 30, 30), 0.55)
+    cv.poly([(524, 806), (640, 806), (560, 928), (528, 928)], (238, 92, 92), 0.45)
     cv.circle(512, 806, 26, (178, 32, 32))
+    cv.ellipse(512, 800, 18, 10, (238, 80, 80), 0.8)
     cv.poly([(486, 786), (538, 786), (512, 838)], (238, 80, 80))
     cv.circle(462, 852, 9, (255, 255, 255), 0.85)
     cv.circle(566, 852, 9, (255, 255, 255), 0.85)
@@ -199,6 +214,9 @@ def main():
     cv.ellipse(756, 520, 92, 190, GOLD_D, rot=-0.38)
     cv.ellipse(292, 540, 58, 150, (178, 120, 52), rot=0.38)
     cv.ellipse(732, 540, 58, 150, (178, 120, 52), rot=-0.38)
+    # fur tufts at the ear tips so the ears look fluffy, not cut-out
+    fur_edge(cv, 268, 520, 92, 190, GOLD_D, 31, n=10, tuft=18)
+    fur_edge(cv, 756, 520, 92, 190, GOLD_D, 33, n=10, tuft=18)
 
     # head
     cv.ellipse(512, 520, 268, 250, GOLD)
